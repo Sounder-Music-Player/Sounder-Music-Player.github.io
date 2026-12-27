@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sounder-music-player.github.io/sitemap.xml
