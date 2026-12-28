@@ -2,6 +2,7 @@
   "use strict";
 
   const RELEASES_API = "https://api.github.com/repos/Sounder-Music-Player/Sounder/releases/latest";
+  const WHATSAPP_CHANNEL_URL = "https://whatsapp.com/channel/0029VbEB6ebADTONSADQrN0E";
 
   const I18N = {
     en: {
@@ -81,6 +82,15 @@
       dl_notes_link: "View release notes & all builds",
       api_ok: "Up to date with GitHub Releases ({tag}).",
       api_err: "Could not refresh release info. Link points to the latest verified APK.",
+      wa_download_link: "Updates on WhatsApp (ES)",
+      wa_qr_open_aria: "Show WhatsApp Channel QR code",
+      wa_modal_subtitle: "WhatsApp Channel · Spanish",
+      wa_modal_desc: "Scan with your phone to follow new releases and updates. Posts are in Spanish.",
+      wa_modal_qr_alt: "QR code for the Sounder WhatsApp Channel",
+      wa_modal_cta: "Open in WhatsApp",
+      wa_modal_copy: "Copy channel link",
+      wa_toast_copied: "Channel link copied",
+      wa_copy_fail: "Could not copy link. Use Open in WhatsApp instead.",
       support_eyebrow: "Free · Open Source · GPLv3",
       support_title: "Keep Sounder Independent",
       support_body: "Sounder is free, open source, and maintained independently. If it makes your daily listening better, voluntary support helps fund ongoing releases.",
@@ -92,6 +102,7 @@
       foot_source: "Source Code",
       foot_releases: "Releases",
       foot_discussions: "Discussions",
+      foot_whatsapp: "WhatsApp Channel (ES)",
       foot_security: "Security",
       foot_contact: "Contact",
       zoom_hero_aria: "Enlarge current app screenshot",
@@ -180,6 +191,15 @@
       dl_notes_link: "Ver notas de la versión y compilaciones",
       api_ok: "Al día con GitHub Releases ({tag}).",
       api_err: "No se pudo actualizar la información. El enlace apunta al último APK verificado.",
+      wa_download_link: "Novedades en WhatsApp",
+      wa_qr_open_aria: "Mostrar código QR del canal de WhatsApp",
+      wa_modal_subtitle: "Canal de WhatsApp",
+      wa_modal_desc: "Escanea con tu teléfono para seguir nuevas versiones y mejoras.",
+      wa_modal_qr_alt: "Código QR del canal de WhatsApp de Sounder",
+      wa_modal_cta: "Abrir en WhatsApp",
+      wa_modal_copy: "Copiar enlace",
+      wa_toast_copied: "Enlace del canal copiado",
+      wa_copy_fail: "No se pudo copiar el enlace. Usa Abrir en WhatsApp.",
       support_eyebrow: "Gratis · Código abierto · GPLv3",
       support_title: "Mantén Sounder independiente",
       support_body: "Sounder es gratis, de código abierto y se mantiene de forma independiente. Si mejora tu música diaria, un apoyo voluntario ayuda a financiar nuevas versiones.",
@@ -191,6 +211,7 @@
       foot_source: "Código fuente",
       foot_releases: "Versiones",
       foot_discussions: "Discusiones",
+      foot_whatsapp: "Canal de WhatsApp",
       foot_security: "Seguridad",
       foot_contact: "Contacto",
       zoom_hero_aria: "Ampliar captura actual de la app",
@@ -286,6 +307,10 @@
   const lightboxImg = document.getElementById("lightbox-img");
   const lightboxCaption = document.getElementById("lightbox-caption");
   const lightboxClose = document.getElementById("lightbox-close");
+  const waQrTrigger = document.getElementById("whatsapp-qr-trigger");
+  const waQrDialog = document.getElementById("whatsapp-qr-dialog");
+  const waQrClose = document.getElementById("whatsapp-qr-close");
+  const waCopyBtn = document.getElementById("whatsapp-copy-link");
   const segGroups = Array.from(document.querySelectorAll("[data-seg-group]"));
 
   function t(key) {
@@ -781,6 +806,34 @@
     lightboxClose.addEventListener("click", () => lightbox.close());
     lightbox.addEventListener("click", (e) => {
       if (e.target === lightbox) lightbox.close();
+    });
+  }
+
+  // WhatsApp Channel QR modal & copy-link feedback
+  if (waQrTrigger && waQrDialog && typeof waQrDialog.showModal === "function") {
+    waQrTrigger.addEventListener("click", () => {
+      waQrDialog.showModal();
+    });
+  }
+
+  if (waQrDialog && waQrClose) {
+    waQrClose.addEventListener("click", () => waQrDialog.close());
+    waQrDialog.addEventListener("click", (e) => {
+      if (e.target === waQrDialog) waQrDialog.close();
+    });
+  }
+
+  if (waCopyBtn) {
+    waCopyBtn.addEventListener("click", async () => {
+      try {
+        if (!navigator.clipboard || typeof navigator.clipboard.writeText !== "function") {
+          throw new Error("Clipboard unavailable");
+        }
+        await navigator.clipboard.writeText(WHATSAPP_CHANNEL_URL);
+        showToast(t("wa_toast_copied"));
+      } catch (e) {
+        showToast(t("wa_copy_fail"));
+      }
     });
   }
 

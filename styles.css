@@ -1349,6 +1349,64 @@ code {
   color: var(--text-muted);
 }
 
+.whatsapp-row {
+  width: 100%;
+  margin-top: 4px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.whatsapp-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.whatsapp-link:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.whatsapp-icon {
+  flex-shrink: 0;
+}
+
+.whatsapp-qr-btn {
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-raised);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease, transform 140ms var(--ease-out);
+}
+
+.whatsapp-qr-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.whatsapp-qr-btn:active {
+  transform: scale(0.95);
+}
+
 /* Support Band */
 .band-support {
   padding-block: clamp(48px, 6.5vw, 84px);
@@ -1639,6 +1697,99 @@ code {
   max-width: 56ch;
 }
 
+/* Minimalist WhatsApp QR Dialog */
+.qr-dialog {
+  width: 100%;
+  max-width: 100%;
+  padding: 16px;
+}
+
+.qr-dialog-shell {
+  width: min(100%, 380px);
+  max-width: min(100%, 380px);
+  padding: 28px 24px 24px;
+  gap: 16px;
+  text-align: center;
+}
+
+.qr-dialog-header {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-inline: 28px;
+}
+
+.qr-dialog-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.qr-dialog-subtitle {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.qr-card {
+  padding: 16px;
+  border-radius: 20px;
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+:root[data-theme="light"] .qr-card {
+  border-color: var(--border-strong);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.qr-image {
+  display: block;
+  width: min(224px, 62vw);
+  height: auto;
+  aspect-ratio: 1 / 1;
+}
+
+.qr-dialog-desc {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  max-width: 34ch;
+}
+
+.qr-dialog-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.qr-copy-link {
+  border: 0;
+  background: transparent;
+  padding: 4px 10px;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: color 160ms ease;
+}
+
+.qr-copy-link:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* Floating Toast */
 .toast {
   position: fixed;
@@ -1785,6 +1936,9 @@ code {
   .zoom-badge,
   .install-chevron,
   .btn-support-arrow,
+  .whatsapp-link,
+  .whatsapp-qr-btn,
+  .qr-copy-link,
   .toast,
   .ambient-glow,
   .support-glow {
