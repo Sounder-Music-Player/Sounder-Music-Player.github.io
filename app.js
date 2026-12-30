@@ -7,7 +7,7 @@
   const I18N = {
     en: {
       page_title: "Sounder - It’s Your Music.",
-      page_desc: "A modern open-source music player for Android, your local library and online streaming in one place. Zero ads, zero trackers, GPLv3.",
+      page_desc: "Stream online, download for offline playback, and play your local music library on Android. Free, open source, zero ads, and zero trackers.",
       skip: "Skip to content",
       brand_home: "Sounder home",
       nav_primary: "Primary",
@@ -19,9 +19,14 @@
       theme_to_light: "Switch to light theme",
       theme_to_dark: "Switch to dark theme",
       hero_title: "It’s Your Music.",
-      hero_subtitle: "A modern open-source music player for Android, your local library and online streaming in one place.",
+      hero_subtitle: "Stream online, save tracks for offline listening, and play your local files in one Android player. Free, open source, zero ads.",
+      hero_mobile_meta: "Android\u00A07.0+, GPLv3",
+      menu_open: "Open navigation menu",
+      menu_close: "Close navigation menu",
+      menu_dialog_label: "Navigation menu",
+      actionbar_label: "Quick download",
       cta_download: "Download Sounder",
-      hero_source: "View Source on GitHub",
+      hero_source: "Source on GitHub",
       meta_for: "for Android\u00A07.0+, free and GPLv3.",
       release_notes: "Release notes",
       copy_sha_short: "Copy SHA-256",
@@ -39,46 +44,46 @@
       tab_search: "Search",
       preview_theme_label: "Preview theme",
       controls_title: "Fits right in, day and night.",
-      controls_body: "Control your music without opening the app. Playback controls blend cleanly into your notification shade and lock screen, shifting automatically between Night and Day.",
-      ctrl_pt1_title: "Control without unlocking",
+      controls_body: "Skip, pause, or scrub without unlocking your phone. Sounder blends into your lock screen and notification shade, matching your Night or Day theme.",
+      ctrl_pt1_title: "Lock screen playback",
       ctrl_pt1_body: "Pause, skip, or jump back from your lock screen in a single tap.",
-      ctrl_pt2_title: "Full controls when expanded",
+      ctrl_pt2_title: "Expanded notification player",
       ctrl_pt2_body: "Scrub the timeline, toggle repeat or shuffle, and switch audio output from the notification shade.",
-      ctrl_pt3_title: "Seamless Night & Day",
-      ctrl_pt3_body: "Follows your device theme automatically, or preview both styles right here.",
+      ctrl_pt3_title: "Adaptive Night & Day",
+      ctrl_pt3_body: "Follows your Android theme, or switch styles right here to preview.",
       theme_night: "Night",
       theme_day: "Day",
       alt_media_expanded: "Sounder expanded system media player controls",
       lbl_media_expanded: "Notification shade",
       alt_media_compact: "Sounder compact system media player controls",
       lbl_media_compact: "Lock screen",
-      features_title: "Everything you need to listen, nothing in the way.",
-      features_body: "Stream online, download playlists for offline listening, and play the music already on your phone, all in one place.",
+      features_title: "Built for every part of your day.",
+      features_body: "One library for what you stream, what you save offline, and the audio files already on your phone.",
       alt_feat_search: "Sounder Search screen showing search bar, recent artists, and genre exploration tiles",
-      feat_search_title: "Find anything fast",
+      feat_search_title: "Find any song in seconds",
       feat_search_body: "Instant suggestions as you type, quick mood filters, genre browsing, and recent artists right where you left off.",
       alt_feat_library: "Sounder Library screen showing category tabs, monthly listening insight, and track rows",
-      feat_library_title: "All your music, neatly together",
-      feat_library_body: "Keep your local songs, offline downloads, playlists, and monthly listening summary in one clean, fast library.",
-      feat_grid_1_title: "Seamless, clear audio",
-      feat_grid_1_body: "Hear albums the way they were meant to flow, with gapless transitions, balanced volume, and playback speed control.",
+      feat_library_title: "Your whole collection, organized",
+      feat_library_body: "Local tracks, offline downloads, playlists, and your monthly listening recap, all ready the moment you open the app.",
+      feat_grid_1_title: "Gapless, balanced audio",
+      feat_grid_1_body: "Hear albums flow without gaps, with ReplayGain volume leveling plus speed and pitch control.",
       feat_grid_2_title: "Live synced lyrics",
       feat_grid_2_body: "Follow every line in real time as songs play, with quick timing nudges whenever a track runs slightly ahead or behind.",
-      feat_grid_3_title: "Ready without signal",
+      feat_grid_3_title: "Keep listening offline",
       feat_grid_3_body: "Download songs or full playlists in the background so your music keeps playing on flights, subways, or road trips.",
-      feat_grid_4_title: "Private, open, and everywhere",
-      feat_grid_4_body: "Available in 61 languages with Android Auto and home screen widgets. Zero ads, zero tracking, free forever.",
-      dl_title: "Get the Latest Release",
-      dl_body: "Downloads always pull the newest signed APK directly from GitHub Releases. Existing installations also check for updates automatically.",
+      feat_grid_4_title: "Built for Android Auto and 61 languages",
+      feat_grid_4_body: "Includes home screen widgets, Android Auto support, and 61 languages. Free forever under GPLv3, with zero ads or tracking.",
+      dl_title: "Download the latest release",
+      dl_body: "Direct signed APK from GitHub Releases. Once installed, Sounder checks for new updates on its own.",
       lbl_version: "Version",
       lbl_platform: "Platform",
       lbl_file: "File",
       lbl_size: "Size",
       lbl_published: "Published",
       install_summary: "How to install on Android",
-      install_step_1: "Download the signed APK file using the button on this page.",
-      install_step_2: "Open the file from your browser or Downloads app and allow installs from that source if Android asks.",
-      install_step_3: "Confirm the installation, open Sounder, and select your local music folders if you have them.",
+      install_step_1: "Download the signed APK above.",
+      install_step_2: "Open it from your browser or Downloads folder, and allow installation if Android asks.",
+      install_step_3: "Install, open Sounder, and pick your local music folders if you want to include them.",
       dl_notes_link: "View release notes & all builds",
       api_ok: "Up to date with GitHub Releases ({tag}).",
       api_err: "Could not refresh release info. Link points to the latest verified APK.",
@@ -91,12 +96,11 @@
       wa_modal_copy: "Copy channel link",
       wa_toast_copied: "Channel link copied",
       wa_copy_fail: "Could not copy link. Use Open in WhatsApp instead.",
-      support_eyebrow: "Free · Open Source · GPLv3",
-      support_title: "Keep Sounder Independent",
-      support_body: "Sounder is free, open source, and maintained independently. If it makes your daily listening better, voluntary support helps fund ongoing releases.",
-      support_kofi: "Support on Ko-fi",
+      support_title: "Keep Sounder independent",
+      support_body: "Sounder is built and maintained independently, free and open source. If it has earned a spot on your phone, a small tip helps keep new releases coming.",
+      support_kofi: "Support on Ko\u2011fi",
       support_paypal: "Donate with PayPal",
-      support_note: "No ads, no paywalls, ever. Every contribution goes directly to development.",
+      support_note: "Every contribution goes directly toward new releases and maintenance.",
       footer_copy: "Licensed under GNU GPLv3. Originally forked from <a href=\"https://github.com/OxygenCobalt/Auxio\" rel=\"noopener\">Auxio</a> (Alexander Capehart / OxygenCobalt). Sounder enhancements Copyright &copy; 2026 Sounder Project (<span translate=\"no\">nov0caina</span>).",
       foot_org: "Organization",
       foot_source: "Source Code",
@@ -116,7 +120,7 @@
     },
     es: {
       page_title: "Sounder - Es tu música.",
-      page_desc: "Un reproductor de música moderno y de código abierto para Android: tu biblioteca local y streaming en línea en un solo lugar. Sin anuncios, sin rastreadores, GPLv3.",
+      page_desc: "Escucha música en línea, descarga para reproducir sin conexión y disfruta tu biblioteca local en Android. Gratis, de código abierto, sin anuncios ni rastreadores.",
       skip: "Saltar al contenido",
       brand_home: "Inicio de Sounder",
       nav_primary: "Principal",
@@ -128,9 +132,14 @@
       theme_to_light: "Cambiar a modo claro",
       theme_to_dark: "Cambiar a modo oscuro",
       hero_title: "Es tu música.",
-      hero_subtitle: "Un reproductor de música moderno y de código abierto para Android: tu biblioteca local y streaming en línea en un solo lugar.",
+      hero_subtitle: "Escucha en línea, guarda música sin conexión y reproduce tus archivos locales en un solo reproductor para Android. Gratis, abierto y sin anuncios.",
+      hero_mobile_meta: "Android\u00A07.0+, GPLv3",
+      menu_open: "Abrir menú de navegación",
+      menu_close: "Cerrar menú de navegación",
+      menu_dialog_label: "Menú de navegación",
+      actionbar_label: "Descarga rápida",
       cta_download: "Descargar Sounder",
-      hero_source: "Ver código en GitHub",
+      hero_source: "Código en GitHub",
       meta_for: "para Android\u00A07.0+, gratis y GPLv3.",
       release_notes: "Notas de la versión",
       copy_sha_short: "Copiar SHA-256",
@@ -148,46 +157,46 @@
       tab_search: "Buscar",
       preview_theme_label: "Vista previa del tema",
       controls_title: "Se adapta a ti, de día y de noche.",
-      controls_body: "Controla tu música sin abrir la app. Los controles se integran en tus notificaciones y pantalla de bloqueo, cambiando automáticamente entre modo Noche y Día.",
-      ctrl_pt1_title: "Controla sin desbloquear",
+      controls_body: "Pausa, cambia de canción o adelanta sin abrir la app. Sounder se integra en tu pantalla de bloqueo y notificaciones siguiendo tu modo Noche o Día.",
+      ctrl_pt1_title: "Desde la pantalla de bloqueo",
       ctrl_pt1_body: "Pausa, salta o regresa a la canción anterior desde la pantalla de bloqueo con un toque.",
-      ctrl_pt2_title: "Controles completos al expandir",
+      ctrl_pt2_title: "Reproductor completo en notificaciones",
       ctrl_pt2_body: "Mueve la barra de progreso, activa repetir o aleatorio y cambia la salida de audio desde las notificaciones.",
-      ctrl_pt3_title: "Noche y Día sin sobresaltos",
-      ctrl_pt3_body: "Sigue el tema de tu dispositivo automáticamente, o prueba ambos estilos aquí mismo.",
+      ctrl_pt3_title: "Modos Noche y Día automáticos",
+      ctrl_pt3_body: "Sigue el tema de tu teléfono, o cámbialo aquí mismo para probar ambos.",
       theme_night: "Noche",
       theme_day: "Día",
       alt_media_expanded: "Controles expandidos del reproductor multimedia en Sounder",
       lbl_media_expanded: "Barra de notificaciones",
       alt_media_compact: "Controles compactos del reproductor multimedia en Sounder",
       lbl_media_compact: "Pantalla de bloqueo",
-      features_title: "Todo lo que necesitas para escuchar, sin estorbos.",
-      features_body: "Escucha música en línea, descarga playlists para cuando no tengas señal y reproduce los archivos guardados en tu teléfono, todo en un solo lugar.",
+      features_title: "Pensado para acompañarte en tu día a día.",
+      features_body: "Una sola biblioteca para lo que escuchas en línea, lo que guardas sin conexión y los archivos que ya tienes en tu teléfono.",
       alt_feat_search: "Pantalla Buscar de Sounder con barra de búsqueda, artistas recientes y géneros",
-      feat_search_title: "Encuentra lo que buscas al instante",
+      feat_search_title: "Encuentra cualquier canción al instante",
       feat_search_body: "Sugerencias mientras escribes, filtros por momento, exploración por géneros y tus artistas recientes siempre a la mano.",
       alt_feat_library: "Pantalla Tu Biblioteca de Sounder con pestañas, resumen mensual y canciones",
-      feat_library_title: "Toda tu música, siempre en orden",
-      feat_library_body: "Reúne tus canciones locales, descargas sin conexión, playlists y tu resumen mensual en una biblioteca rápida y clara.",
-      feat_grid_1_title: "Audio continuo y nítido",
+      feat_library_title: "Toda tu colección, en un solo sitio",
+      feat_library_body: "Canciones locales, descargas, playlists y tu resumen mensual de escucha, listos apenas abres la app.",
+      feat_grid_1_title: "Audio continuo y equilibrado",
       feat_grid_1_body: "Escucha tus álbumes sin cortes entre canciones, con volumen equilibrado y control de velocidad y tono.",
       feat_grid_2_title: "Letras sincronizadas en vivo",
       feat_grid_2_body: "Sigue cada verso en tiempo real mientras suena la canción, con ajuste rápido si alguna letra va adelantada o atrasada.",
-      feat_grid_3_title: "Lista sin conexión",
+      feat_grid_3_title: "Sigue escuchando sin señal",
       feat_grid_3_body: "Descarga canciones o playlists completas en segundo plano para seguir escuchando en vuelos, el metro o carretera.",
-      feat_grid_4_title: "Privado, abierto y en tu auto",
-      feat_grid_4_body: "Disponible en 61 idiomas, compatible con Android Auto y widgets de inicio. Sin anuncios, sin rastreadores y gratis para siempre.",
+      feat_grid_4_title: "En tu auto y en 61 idiomas",
+      feat_grid_4_body: "Incluye widgets de inicio, soporte para Android Auto y 61 idiomas. Gratis bajo GPLv3, sin anuncios ni rastreadores.",
       dl_title: "Descarga la última versión",
-      dl_body: "Las descargas siempre apuntan al APK firmado más reciente directamente en GitHub Releases. Las instalaciones existentes también buscan actualizaciones automáticamente.",
+      dl_body: "APK firmado directamente desde GitHub Releases. Una vez instalado, Sounder busca nuevas versiones por su cuenta.",
       lbl_version: "Versión",
       lbl_platform: "Plataforma",
       lbl_file: "Archivo",
       lbl_size: "Tamaño",
       lbl_published: "Publicado",
       install_summary: "Cómo instalar en Android",
-      install_step_1: "Descarga el archivo APK firmado usando el botón de esta página.",
-      install_step_2: "Abre el archivo desde tu navegador o la app de Descargas y permite instalar desde esa fuente si Android lo pide.",
-      install_step_3: "Confirma la instalación, abre Sounder y selecciona tus carpetas de música local si las tienes.",
+      install_step_1: "Descarga el archivo APK firmado arriba.",
+      install_step_2: "Ábrelo desde tu navegador o carpeta de Descargas y permite la instalación si Android lo solicita.",
+      install_step_3: "Instala, abre Sounder y elige tus carpetas de música local si quieres sumarlas.",
       dl_notes_link: "Ver notas de la versión y compilaciones",
       api_ok: "Al día con GitHub Releases ({tag}).",
       api_err: "No se pudo actualizar la información. El enlace apunta al último APK verificado.",
@@ -200,12 +209,11 @@
       wa_modal_copy: "Copiar enlace",
       wa_toast_copied: "Enlace del canal copiado",
       wa_copy_fail: "No se pudo copiar el enlace. Usa Abrir en WhatsApp.",
-      support_eyebrow: "Gratis · Código abierto · GPLv3",
       support_title: "Mantén Sounder independiente",
-      support_body: "Sounder es gratis, de código abierto y se mantiene de forma independiente. Si mejora tu música diaria, un apoyo voluntario ayuda a financiar nuevas versiones.",
-      support_kofi: "Apoyar en Ko-fi",
+      support_body: "Sounder es gratis, abierto y se mantiene de forma independiente. Si ya se ganó un lugar en tu teléfono, un pequeño aporte ayuda a que sigan llegando mejoras.",
+      support_kofi: "Apoyar en Ko\u2011fi",
       support_paypal: "Donar con PayPal",
-      support_note: "Sin anuncios ni muros de pago, nunca. Cada aporte va directo al desarrollo.",
+      support_note: "Cada aporte se destina directamente a nuevas versiones y mantenimiento.",
       footer_copy: "Licenciado bajo GNU GPLv3. Derivado originalmente de <a href=\"https://github.com/OxygenCobalt/Auxio\" rel=\"noopener\">Auxio</a> (Alexander Capehart / OxygenCobalt). Mejoras de Sounder Copyright &copy; 2026 Sounder Project (<span translate=\"no\">nov0caina</span>).",
       foot_org: "Organización",
       foot_source: "Código fuente",
@@ -298,9 +306,13 @@
   const tabBtns = Array.from(document.querySelectorAll(".screen-tab"));
   const copyFeedback = document.querySelector(".js-copy-feedback");
   const apiStatus = document.querySelector(".js-api-status");
-  const scrollProgress = document.getElementById("scroll-progress");
   const headerDownload = document.querySelector(".header-download");
   const heroActions = document.getElementById("hero-primary-actions");
+  const downloadCta = document.querySelector(".download-cta");
+  const mobileMenuToggle = document.getElementById("mobile-menu-toggle");
+  const mobileMenu = document.getElementById("mobile-menu");
+  const mobileMenuClose = document.getElementById("mobile-menu-close");
+  const mobileActionbar = document.getElementById("mobile-actionbar");
   const toastEl = document.getElementById("toast");
   const toastText = document.getElementById("toast-text");
   const lightbox = document.getElementById("lightbox");
@@ -631,22 +643,114 @@
     resizeRaf = window.requestAnimationFrame(() => updateAllSegThumbs(true));
   }, { passive: true });
 
-  // Header scroll progress bar
-  let progressRaf = 0;
-  function updateScrollProgress() {
-    progressRaf = 0;
-    if (!scrollProgress) return;
-    const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-    const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-    scrollProgress.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+  // Preload opposite-theme preview images on idle to eliminate blank flash on swap
+  function preloadOppositeThemeAssets() {
+    const urls = new Set();
+    adaptiveImgs.forEach((img) => {
+      if (img.dataset.day) urls.add(img.dataset.day);
+      if (img.dataset.night) urls.add(img.dataset.night);
+    });
+    Object.values(SCREENS).forEach((s) => {
+      if (s.day) urls.add(s.day);
+      if (s.night) urls.add(s.night);
+    });
+    urls.forEach((url) => {
+      const pre = new Image();
+      pre.src = url;
+    });
   }
-  window.addEventListener("scroll", () => {
-    if (!progressRaf) {
-      progressRaf = window.requestAnimationFrame(updateScrollProgress);
+  if ("requestIdleCallback" in window) {
+    window.requestIdleCallback(preloadOppositeThemeAssets, { timeout: 1200 });
+  } else {
+    window.setTimeout(preloadOppositeThemeAssets, 250);
+  }
+
+  // Mobile menu sheet (<dialog>)
+  let mobileMenuNavigated = false;
+  function closeMobileMenu(skipRestoreFocus) {
+    if (!mobileMenu || !mobileMenu.open) return;
+    mobileMenuNavigated = Boolean(skipRestoreFocus);
+    mobileMenu.close();
+  }
+  if (mobileMenuToggle && mobileMenu && typeof mobileMenu.showModal === "function") {
+    mobileMenuToggle.addEventListener("click", () => {
+      mobileMenuNavigated = false;
+      mobileMenu.showModal();
+      mobileMenuToggle.setAttribute("aria-expanded", "true");
+      window.requestAnimationFrame(() => updateAllSegThumbs(true));
+    });
+    mobileMenu.addEventListener("close", () => {
+      mobileMenuToggle.setAttribute("aria-expanded", "false");
+      if (!mobileMenuNavigated) {
+        mobileMenuToggle.focus();
+      }
+      mobileMenuNavigated = false;
+    });
+    mobileMenu.addEventListener("click", (e) => {
+      if (e.target === mobileMenu) closeMobileMenu(false);
+    });
+    if (mobileMenuClose) {
+      mobileMenuClose.addEventListener("click", () => closeMobileMenu(false));
     }
-  }, { passive: true });
-  window.addEventListener("resize", updateScrollProgress, { passive: true });
-  updateScrollProgress();
+    mobileMenu.querySelectorAll(".mobile-menu-nav a").forEach((link) => {
+      link.addEventListener("click", () => closeMobileMenu(true));
+    });
+  }
+
+  // Contextual mobile bottom Download action bar (<= 720px)
+  const mobileBarQuery = window.matchMedia("(max-width: 720px)");
+  if (mobileActionbar && heroActions && "IntersectionObserver" in window) {
+    let heroPastAbove = false;
+    let downloadVisible = false;
+    let scrollingUp = false;
+    let lastScrollY = window.scrollY;
+
+    function syncActionbar() {
+      const nearBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 120;
+      const hasFocusInside = mobileActionbar.contains(document.activeElement);
+      const shouldShow = mobileBarQuery.matches && heroPastAbove && !downloadVisible && (scrollingUp || nearBottom || hasFocusInside);
+      mobileActionbar.classList.toggle("is-visible", shouldShow);
+      root.classList.toggle("has-actionbar", shouldShow);
+      if (shouldShow) {
+        mobileActionbar.removeAttribute("inert");
+      } else {
+        mobileActionbar.setAttribute("inert", "");
+      }
+    }
+
+    const barHeroObserver = new IntersectionObserver((entries) => {
+      const entry = entries[0];
+      heroPastAbove = !entry.isIntersecting && entry.boundingClientRect.bottom < 0;
+      syncActionbar();
+    }, { threshold: 0 });
+    barHeroObserver.observe(heroActions);
+
+    if (downloadCta) {
+      const barDownloadObserver = new IntersectionObserver((entries) => {
+        downloadVisible = entries[0].isIntersecting;
+        syncActionbar();
+      }, { threshold: 0.1 });
+      barDownloadObserver.observe(downloadCta);
+    }
+
+    let dirRaf = 0;
+    window.addEventListener("scroll", () => {
+      if (dirRaf) return;
+      dirRaf = window.requestAnimationFrame(() => {
+        dirRaf = 0;
+        const y = window.scrollY;
+        const delta = y - lastScrollY;
+        if (Math.abs(delta) >= 8) {
+          scrollingUp = delta < 0;
+          lastScrollY = y;
+        }
+        syncActionbar();
+      });
+    }, { passive: true });
+    window.addEventListener("resize", syncActionbar, { passive: true });
+    mobileActionbar.addEventListener("focusout", () => window.setTimeout(syncActionbar, 0));
+    syncActionbar();
+  }
 
   // Contextual header Download button once hero CTA scrolls out of view
   if (headerDownload && heroActions && "IntersectionObserver" in window) {
@@ -686,24 +790,6 @@
       });
     }, { rootMargin: "-32% 0px -56% 0px", threshold: 0 });
     spySections.forEach((sec) => spyObserver.observe(sec));
-  }
-
-  // One-shot scroll reveal animations
-  const revealEls = Array.from(document.querySelectorAll(".reveal"));
-  if (revealEls.length) {
-    if (!("IntersectionObserver" in window) || prefersReducedMotion()) {
-      revealEls.forEach((el) => el.classList.add("is-visible"));
-    } else {
-      const revealObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12, rootMargin: "0px 0px -36px 0px" });
-      revealEls.forEach((el) => revealObserver.observe(el));
-    }
   }
 
   // Subtle 3D pointer tilt on hero phone (fine pointer + hover only)

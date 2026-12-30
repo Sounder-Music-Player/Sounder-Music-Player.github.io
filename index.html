@@ -8,7 +8,7 @@
 
   <title>Sounder - It’s Your Music.</title>
   <link rel="canonical" href="https://sounder-music-player.github.io/">
-  <meta name="description" id="meta-description" content="A modern open-source music player for Android, your local library and online streaming in one place. Zero ads, zero trackers, GPLv3.">
+  <meta name="description" id="meta-description" content="Stream online, download for offline playback, and play your local music library on Android. Free, open source, zero ads, and zero trackers.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Sounder">
   <meta property="og:locale" content="en_US">
@@ -31,7 +31,7 @@
     "@type": "SoftwareApplication",
     "name": "Sounder",
     "alternateName": "Sounder Music Player",
-    "description": "A modern open-source music player for Android, your local library and online streaming in one place. Zero ads, zero trackers, GPLv3.",
+    "description": "Stream online, download for offline playback, and play your local music library on Android. Free, open source, zero ads, and zero trackers.",
     "operatingSystem": "Android 7.0+",
     "applicationCategory": "MultimediaApplication",
     "softwareVersion": "1.0.6",
@@ -85,6 +85,7 @@
         if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
           document.documentElement.classList.add("js-reveal");
         }
+        document.documentElement.classList.add("js-actionbar");
       } catch (e) {}
     })();
   </script>
@@ -141,9 +142,14 @@
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
           </svg>
         </button>
+
+        <button class="menu-toggle" type="button" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation menu" data-i18n-aria="menu_open">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
       </div>
     </div>
-    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <main id="main">
@@ -151,7 +157,7 @@
       <div class="container hero-grid">
         <div class="hero-copy">
           <h1 class="hero-title hero-enter" style="--enter-i: 0" data-i18n="hero_title">It’s Your Music.</h1>
-          <p class="hero-subtitle hero-enter" style="--enter-i: 1" data-i18n="hero_subtitle">A modern open-source music player for Android, your local library and online streaming in one place.</p>
+          <p class="hero-subtitle hero-enter" style="--enter-i: 1" data-i18n="hero_subtitle">Stream online, save tracks for offline listening, and play your local files in one Android player. Free, open source, zero ads.</p>
 
           <div class="hero-actions hero-enter" style="--enter-i: 2" id="hero-primary-actions">
             <a class="btn btn-primary js-apk-link" href="https://github.com/Sounder-Music-Player/Sounder/releases/download/v1.0.6/Sounder-v1.0.6.apk" download rel="noopener">
@@ -162,7 +168,8 @@
               </svg>
               <span class="js-cta-label">Download Sounder&nbsp;v1.0.6</span>
             </a>
-            <a class="btn btn-secondary" href="https://github.com/Sounder-Music-Player/Sounder" rel="noopener" data-i18n="hero_source">View Source on GitHub</a>
+            <a class="btn btn-secondary" href="https://github.com/Sounder-Music-Player/Sounder" rel="noopener" data-i18n="hero_source">Source on GitHub</a>
+            <span class="hero-mobile-platform" data-i18n="hero_mobile_meta">Android&nbsp;7.0+, GPLv3</span>
           </div>
 
           <p class="release-meta js-release-meta hero-enter" style="--enter-i: 3" aria-live="polite">
@@ -206,14 +213,6 @@
                   aria-hidden="true"
                 >
               </span>
-              <span class="zoom-badge" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M15 3h6v6"/>
-                  <path d="M9 21H3v-6"/>
-                  <path d="M21 3l-7 7"/>
-                  <path d="M3 21l7-7"/>
-                </svg>
-              </span>
             </button>
           </div>
 
@@ -230,25 +229,27 @@
 
     <section class="band" id="controls" data-spy-section="controls">
       <div class="container controls-grid">
-        <div class="controls-copy reveal">
+        <div class="controls-copy">
           <h2 class="section-title" data-i18n="controls_title">Fits right in, day and night.</h2>
-          <p class="section-body" data-i18n="controls_body">Control your music without opening the app. Playback controls blend cleanly into your notification shade and lock screen, shifting automatically between Night and Day.</p>
+          <p class="section-body" data-i18n="controls_body">Skip, pause, or scrub without unlocking your phone. Sounder blends into your lock screen and notification shade, matching your Night or Day theme.</p>
 
           <ul class="controls-points">
             <li>
-              <span class="controls-point-title" data-i18n="ctrl_pt1_title">Control without unlocking</span>
+              <span class="controls-point-title" data-i18n="ctrl_pt1_title">Lock screen playback</span>
               <span class="controls-point-body" data-i18n="ctrl_pt1_body">Pause, skip, or jump back from your lock screen in a single tap.</span>
             </li>
             <li>
-              <span class="controls-point-title" data-i18n="ctrl_pt2_title">Full controls when expanded</span>
+              <span class="controls-point-title" data-i18n="ctrl_pt2_title">Expanded notification player</span>
               <span class="controls-point-body" data-i18n="ctrl_pt2_body">Scrub the timeline, toggle repeat or shuffle, and switch audio output from the notification shade.</span>
             </li>
             <li>
-              <span class="controls-point-title" data-i18n="ctrl_pt3_title">Seamless Night &amp; Day</span>
-              <span class="controls-point-body" data-i18n="ctrl_pt3_body">Follows your device theme automatically, or preview both styles right here.</span>
+              <span class="controls-point-title" data-i18n="ctrl_pt3_title">Adaptive Night &amp; Day</span>
+              <span class="controls-point-body" data-i18n="ctrl_pt3_body">Follows your Android theme, or switch styles right here to preview.</span>
             </li>
           </ul>
+        </div>
 
+        <div class="controls-stage">
           <div class="inline-theme-switch" role="group" aria-label="Preview theme" data-i18n-aria="preview_theme_label" data-seg-group>
             <span class="seg-thumb" aria-hidden="true"></span>
             <button type="button" class="theme-pill is-active" data-set-theme="dark" aria-pressed="true">
@@ -265,13 +266,10 @@
               <span data-i18n="theme_day">Day</span>
             </button>
           </div>
-        </div>
-
-        <div class="controls-stage reveal" style="--reveal-i: 1">
           <figure class="media-figure">
             <figcaption class="media-label" data-i18n="lbl_media_expanded">Notification shade</figcaption>
             <img
-              class="media-card-img adaptive-img"
+              class="media-card-img media-card-img--expanded adaptive-img"
               src="assets/screens/mini-player-night-expanded.webp"
               data-night="assets/screens/mini-player-night-expanded.webp"
               data-day="assets/screens/mini-player-day-expanded.webp"
@@ -285,7 +283,7 @@
           <figure class="media-figure">
             <figcaption class="media-label" data-i18n="lbl_media_compact">Lock screen</figcaption>
             <img
-              class="media-card-img adaptive-img"
+              class="media-card-img media-card-img--compact adaptive-img"
               src="assets/screens/mini-player-night-compact.webp"
               data-night="assets/screens/mini-player-night-compact.webp"
               data-day="assets/screens/mini-player-day-compact.webp"
@@ -302,13 +300,13 @@
 
     <section class="band" id="features" data-spy-section="features">
       <div class="container">
-        <div class="section-heading reveal">
-          <h2 class="section-title" data-i18n="features_title">Everything you need to listen, nothing in the way.</h2>
-          <p class="section-body" data-i18n="features_body">Stream online, download playlists for offline listening, and play the music already on your phone, all in one place.</p>
+        <div class="section-heading">
+          <h2 class="section-title" data-i18n="features_title">Built for every part of your day.</h2>
+          <p class="section-body" data-i18n="features_body">One library for what you stream, what you save offline, and the audio files already on your phone.</p>
         </div>
 
         <div class="editorial-showcases">
-          <article class="showcase-card reveal" data-glow="search" style="--reveal-i: 0">
+          <article class="showcase-card">
             <div class="showcase-media">
               <button type="button" class="zoom-trigger zoom-trigger--card" data-lightbox-mode="search" data-i18n-aria="zoom_search_aria" aria-label="Enlarge Search screen screenshot">
                 <img
@@ -322,23 +320,15 @@
                   height="699"
                   loading="lazy"
                 >
-                <span class="zoom-badge" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M15 3h6v6"/>
-                    <path d="M9 21H3v-6"/>
-                    <path d="M21 3l-7 7"/>
-                    <path d="M3 21l7-7"/>
-                  </svg>
-                </span>
               </button>
             </div>
             <div class="showcase-copy">
-              <h3 class="showcase-title" data-i18n="feat_search_title">Find anything fast</h3>
+              <h3 class="showcase-title" data-i18n="feat_search_title">Find any song in seconds</h3>
               <p class="showcase-body" data-i18n="feat_search_body">Instant suggestions as you type, quick mood filters, genre browsing, and recent artists right where you left off.</p>
             </div>
           </article>
 
-          <article class="showcase-card reveal" data-glow="library" style="--reveal-i: 1">
+          <article class="showcase-card">
             <div class="showcase-media">
               <button type="button" class="zoom-trigger zoom-trigger--card" data-lightbox-mode="library" data-i18n-aria="zoom_library_aria" aria-label="Enlarge Library screen screenshot">
                 <img
@@ -352,27 +342,19 @@
                   height="699"
                   loading="lazy"
                 >
-                <span class="zoom-badge" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M15 3h6v6"/>
-                    <path d="M9 21H3v-6"/>
-                    <path d="M21 3l-7 7"/>
-                    <path d="M3 21l7-7"/>
-                  </svg>
-                </span>
               </button>
             </div>
             <div class="showcase-copy">
-              <h3 class="showcase-title" data-i18n="feat_library_title">All your music, neatly together</h3>
-              <p class="showcase-body" data-i18n="feat_library_body">Keep your local songs, offline downloads, playlists, and monthly listening summary in one clean, fast library.</p>
+              <h3 class="showcase-title" data-i18n="feat_library_title">Your whole collection, organized</h3>
+              <p class="showcase-body" data-i18n="feat_library_body">Local tracks, offline downloads, playlists, and your monthly listening recap, all ready the moment you open the app.</p>
             </div>
           </article>
         </div>
 
         <div class="feature-grid">
-          <article class="feature-item reveal" style="--reveal-i: 0">
+          <article class="feature-item">
             <span class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M2 10v3"/>
                 <path d="M6 6v11"/>
                 <path d="M10 3v18"/>
@@ -381,13 +363,13 @@
                 <path d="M22 10v3"/>
               </svg>
             </span>
-            <h3 class="feature-item-title" data-i18n="feat_grid_1_title">Seamless, clear audio</h3>
-            <p class="feature-item-body" data-i18n="feat_grid_1_body">Hear albums the way they were meant to flow, with gapless transitions, balanced volume, and playback speed control.</p>
+            <h3 class="feature-item-title" data-i18n="feat_grid_1_title">Gapless, balanced audio</h3>
+            <p class="feature-item-body" data-i18n="feat_grid_1_body">Hear albums flow without gaps, with ReplayGain volume leveling plus speed and pitch control.</p>
           </article>
 
-          <article class="feature-item reveal" style="--reveal-i: 1">
+          <article class="feature-item">
             <span class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M9 18V5l12-2v13"/>
                 <circle cx="6" cy="18" r="3"/>
                 <circle cx="18" cy="16" r="3"/>
@@ -397,27 +379,27 @@
             <p class="feature-item-body" data-i18n="feat_grid_2_body">Follow every line in real time as songs play, with quick timing nudges whenever a track runs slightly ahead or behind.</p>
           </article>
 
-          <article class="feature-item reveal" style="--reveal-i: 2">
+          <article class="feature-item">
             <span class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 3v12"/>
                 <path d="m7 10 5 5 5-5"/>
                 <path d="M5 20h14"/>
               </svg>
             </span>
-            <h3 class="feature-item-title" data-i18n="feat_grid_3_title">Ready without signal</h3>
+            <h3 class="feature-item-title" data-i18n="feat_grid_3_title">Keep listening offline</h3>
             <p class="feature-item-body" data-i18n="feat_grid_3_body">Download songs or full playlists in the background so your music keeps playing on flights, subways, or road trips.</p>
           </article>
 
-          <article class="feature-item reveal" style="--reveal-i: 3">
+          <article class="feature-item">
             <span class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
                 <path d="m9 12 2 2 4-4"/>
               </svg>
             </span>
-            <h3 class="feature-item-title" data-i18n="feat_grid_4_title">Private, open, and everywhere</h3>
-            <p class="feature-item-body" data-i18n="feat_grid_4_body">Available in 61 languages with Android Auto and home screen widgets. Zero ads, zero tracking, free forever.</p>
+            <h3 class="feature-item-title" data-i18n="feat_grid_4_title">Built for Android Auto and 61 languages</h3>
+            <p class="feature-item-body" data-i18n="feat_grid_4_body">Includes home screen widgets, Android Auto support, and 61 languages. Free forever under GPLv3, with zero ads or tracking.</p>
           </article>
         </div>
       </div>
@@ -425,10 +407,13 @@
 
     <section class="band" id="download" data-spy-section="download">
       <div class="container">
-        <div class="download-panel reveal">
-          <div class="download-main">
-            <h2 class="section-title" data-i18n="dl_title">Get the Latest Release</h2>
-            <p class="section-body" data-i18n="dl_body">Downloads always pull the newest signed APK directly from GitHub Releases. Existing installations also check for updates automatically.</p>
+        <div class="download-panel">
+          <div class="download-head">
+            <h2 class="section-title" data-i18n="dl_title">Download the latest release</h2>
+            <p class="section-body" data-i18n="dl_body">Direct signed APK from GitHub Releases. Once installed, Sounder checks for new updates on its own.</p>
+          </div>
+
+          <div class="download-specs">
             <div class="download-details">
               <div class="detail-row">
                 <span class="detail-label" data-i18n="lbl_version">Version</span>
@@ -470,9 +455,9 @@
               </summary>
               <div class="install-body">
                 <ol class="install-steps">
-                  <li data-i18n="install_step_1">Download the signed APK file using the button on this page.</li>
-                  <li data-i18n="install_step_2">Open the file from your browser or Downloads app and allow installs from that source if Android asks.</li>
-                  <li data-i18n="install_step_3">Confirm the installation, open Sounder, and select your local music folders if you have them.</li>
+                  <li data-i18n="install_step_1">Download the signed APK above.</li>
+                  <li data-i18n="install_step_2">Open it from your browser or Downloads folder, and allow installation if Android asks.</li>
+                  <li data-i18n="install_step_3">Install, open Sounder, and pick your local music folders if you want to include them.</li>
                 </ol>
               </div>
             </details>
@@ -506,13 +491,12 @@
 
     <section class="band band-support" id="support">
       <div class="container">
-        <div class="support-card reveal">
+        <div class="support-card">
           <div class="support-glow" aria-hidden="true"></div>
           <div class="support-content">
             <div class="support-copy">
-              <p class="support-eyebrow" data-i18n="support_eyebrow">Free · Open Source · GPLv3</p>
-              <h2 class="section-title" data-i18n="support_title">Keep Sounder Independent</h2>
-              <p class="section-body" data-i18n="support_body">Sounder is free, open source, and maintained independently. If it makes your daily listening better, voluntary support helps fund ongoing releases.</p>
+              <h2 class="section-title" data-i18n="support_title">Keep Sounder independent</h2>
+              <p class="section-body" data-i18n="support_body">Sounder is built and maintained independently, free and open source. If it has earned a spot on your phone, a small tip helps keep new releases coming.</p>
             </div>
             <div class="support-panel">
               <div class="support-actions">
@@ -523,12 +507,8 @@
                       <path d="M3 8h14v7a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
                       <path d="M10 12.2c-.8-.9-2.2-.8-2.8.1-.5.8-.3 1.9.5 2.5L10 16.6l2.3-1.8c.8-.6 1-1.7.5-2.5-.6-.9-2-1-2.8-.1Z" fill="currentColor" stroke="none"/>
                     </svg>
-                    <span data-i18n="support_kofi">Support on Ko-fi</span>
+                    <span data-i18n="support_kofi">Support on Ko&#8209;fi</span>
                   </span>
-                  <svg class="btn-support-arrow" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M7 17 17 7"/>
-                    <path d="M8 7h9v9"/>
-                  </svg>
                 </a>
                 <a class="btn btn-support btn-support-paypal" href="https://www.paypal.com/paypalme/nov0caina" rel="noopener">
                   <span class="btn-support-main">
@@ -539,13 +519,9 @@
                     </svg>
                     <span data-i18n="support_paypal">Donate with PayPal</span>
                   </span>
-                  <svg class="btn-support-arrow" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M7 17 17 7"/>
-                    <path d="M8 7h9v9"/>
-                  </svg>
                 </a>
               </div>
-              <p class="support-note" data-i18n="support_note">No ads, no paywalls, ever. Every contribution goes directly to development.</p>
+              <p class="support-note" data-i18n="support_note">Every contribution goes directly toward new releases and maintenance.</p>
             </div>
           </div>
         </div>
@@ -584,14 +560,67 @@
     </div>
   </footer>
 
+  <nav class="actionbar" id="mobile-actionbar" aria-label="Quick download" data-i18n-aria="actionbar_label" inert>
+    <a class="btn btn-primary btn-block js-apk-link" href="https://github.com/Sounder-Music-Player/Sounder/releases/download/v1.0.6/Sounder-v1.0.6.apk" download rel="noopener">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3v12"/>
+        <path d="m7 10 5 5 5-5"/>
+        <path d="M5 20h14"/>
+      </svg>
+      <span class="js-cta-label">Download Sounder&nbsp;v1.0.6</span>
+    </a>
+  </nav>
+
+  <dialog id="mobile-menu" class="mobile-menu" aria-label="Navigation menu" data-i18n-aria="menu_dialog_label">
+    <div class="mobile-menu-shell">
+      <div class="mobile-menu-header">
+        <span class="brand" aria-hidden="true">
+          <svg class="brand-mark" viewBox="0 0 24 24" width="24" height="24">
+            <defs>
+              <linearGradient id="sounder-menu-grad" x1="2" y1="3" x2="22" y2="21" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#7C3AED"/>
+                <stop offset="50%" stop-color="#E11D48"/>
+                <stop offset="100%" stop-color="#EA580C"/>
+              </linearGradient>
+            </defs>
+            <path fill="url(#sounder-menu-grad)" fill-rule="evenodd" d="M 11.81,3.40 L 12.60,3.43 L 13.39,3.60 L 14.18,3.95 L 14.80,4.35 L 15.61,5.12 L 16.00,5.64 L 16.35,6.35 L 16.45,6.92 L 16.40,7.49 L 16.10,8.15 L 15.55,8.65 L 14.93,8.87 L 14.32,8.87 L 13.70,8.65 L 13.17,8.23 L 12.56,7.42 L 12.29,7.26 L 11.99,7.22 L 11.68,7.29 L 11.42,7.47 L 11.23,7.75 L 11.18,8.24 L 11.49,8.81 L 15.32,12.85 L 15.65,13.29 L 16.23,14.43 L 16.49,15.67 L 16.49,16.54 L 16.27,17.56 L 15.96,18.26 L 15.52,18.92 L 14.80,19.64 L 13.97,20.17 L 13.00,20.52 L 12.16,20.61 L 11.28,20.56 L 10.54,20.37 L 9.75,20.03 L 9.09,19.58 L 8.47,19.01 L 7.89,18.26 L 7.63,17.73 L 7.53,17.03 L 7.63,16.41 L 7.99,15.81 L 8.51,15.39 L 9.04,15.21 L 9.66,15.21 L 10.32,15.47 L 10.82,15.89 L 11.39,16.63 L 11.77,16.82 L 12.12,16.83 L 12.38,16.73 L 12.62,16.50 L 12.75,16.24 L 12.75,15.75 L 12.54,15.36 L 8.38,10.87 L 7.94,10.11 L 7.68,9.45 L 7.45,8.06 L 7.54,7.09 L 7.84,6.13 L 8.24,5.42 L 8.82,4.72 L 9.53,4.14 L 10.27,3.74 L 10.93,3.52 L 11.81,3.40 Z M 11.50,4.54 L 10.84,4.70 L 10.14,5.05 L 9.70,5.40 L 9.16,6.00 L 8.89,6.44 L 8.62,7.18 L 8.53,7.89 L 8.58,8.68 L 8.85,9.56 L 9.33,10.35 L 13.55,14.87 L 13.85,15.67 L 13.81,16.59 L 13.59,17.07 L 13.25,17.47 L 12.78,17.79 L 12.34,17.92 L 11.64,17.92 L 11.02,17.70 L 10.40,17.18 L 9.88,16.49 L 9.53,16.30 L 9.17,16.31 L 8.91,16.43 L 8.67,16.68 L 8.58,17.07 L 8.71,17.51 L 9.12,18.08 L 9.61,18.59 L 10.14,18.98 L 11.20,19.42 L 11.72,19.50 L 12.43,19.48 L 13.13,19.32 L 13.83,18.97 L 14.36,18.54 L 14.86,17.95 L 15.12,17.47 L 15.34,16.76 L 15.40,16.10 L 15.34,15.36 L 15.08,14.52 L 14.59,13.73 L 10.44,9.25 L 10.13,8.54 L 10.08,8.02 L 10.13,7.58 L 10.34,7.05 L 10.72,6.61 L 11.20,6.28 L 11.77,6.11 L 12.47,6.15 L 13.00,6.38 L 13.45,6.74 L 14.07,7.58 L 14.45,7.77 L 14.76,7.76 L 15.15,7.55 L 15.34,7.18 L 15.35,6.87 L 15.22,6.48 L 14.82,5.91 L 14.18,5.27 L 13.75,4.97 L 12.69,4.57 L 11.50,4.54 Z M 7.46,15.15 L 7.05,15.16 L 6.65,14.99 L 6.41,14.75 L 6.15,14.27 L 5.84,12.95 L 5.52,10.62 L 5.25,9.70 L 4.78,11.28 L 4.56,11.72 L 4.19,12.13 L 3.75,12.40 L 3.18,12.53 L 2.43,12.53 L 2.05,12.25 L 2.01,11.81 L 2.21,11.52 L 2.39,11.43 L 3.27,11.38 L 3.68,11.06 L 4.21,9.30 L 4.63,8.67 L 5.11,8.45 L 5.55,8.49 L 5.82,8.62 L 6.19,9.04 L 6.54,10.09 L 6.99,13.13 L 7.22,13.98 L 7.41,13.61 L 7.78,12.25 L 8.23,11.41 L 9.16,12.11 L 8.96,12.29 L 8.79,12.60 L 8.52,13.70 L 8.21,14.53 L 7.88,14.94 L 7.46,15.15 Z M 16.54,8.85 L 16.95,8.84 L 17.35,9.01 L 17.59,9.25 L 17.85,9.73 L 18.16,11.05 L 18.48,13.38 L 18.75,14.30 L 19.22,12.72 L 19.44,12.28 L 19.81,11.87 L 20.25,11.60 L 20.82,11.47 L 21.57,11.47 L 21.95,11.75 L 21.99,12.19 L 21.79,12.48 L 21.61,12.57 L 20.73,12.62 L 20.32,12.94 L 19.79,14.70 L 19.37,15.33 L 18.89,15.55 L 18.45,15.51 L 18.18,15.38 L 17.81,14.96 L 17.46,13.91 L 17.01,10.87 L 16.78,10.02 L 16.59,10.39 L 16.22,11.75 L 15.77,12.59 L 14.84,11.89 L 15.04,11.71 L 15.21,11.40 L 15.48,10.30 L 15.79,9.47 L 16.12,9.06 L 16.54,8.85 Z"/>
+          </svg>
+          <span class="brand-name" translate="no">Sounder</span>
+        </span>
+        <button type="button" class="mobile-menu-close" id="mobile-menu-close" data-i18n-aria="menu_close" aria-label="Close navigation menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"/>
+            <path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+      <nav class="mobile-menu-nav" aria-label="Primary" data-i18n-aria="nav_primary">
+        <a href="#controls" data-i18n="nav_controls">Controls</a>
+        <a href="#features" data-i18n="nav_features">Features</a>
+        <a href="#download" data-i18n="nav_download">Download</a>
+        <a href="https://github.com/Sounder-Music-Player/Sounder" rel="noopener">GitHub</a>
+      </nav>
+      <div class="mobile-menu-footer">
+        <span class="mobile-menu-lang-label" data-i18n="lang_label">Language</span>
+        <div class="lang-switch mobile-menu-lang" role="group" aria-label="Language" data-i18n-aria="lang_label" data-seg-group>
+          <span class="seg-thumb" aria-hidden="true"></span>
+          <button type="button" class="lang-btn is-active" data-set-lang="en" aria-pressed="true" lang="en">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="es" aria-pressed="false" lang="es">ES</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
   <dialog id="lightbox" class="lightbox" aria-labelledby="lightbox-caption">
     <div class="lightbox-shell">
-      <button type="button" class="lightbox-close" id="lightbox-close" data-i18n-aria="lightbox_close" aria-label="Close preview">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M18 6 6 18"/>
-          <path d="m6 6 12 12"/>
-        </svg>
-      </button>
+      <div class="lightbox-bar">
+        <button type="button" class="lightbox-close" id="lightbox-close" data-i18n-aria="lightbox_close" aria-label="Close preview">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"/>
+            <path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
       <img id="lightbox-img" class="lightbox-img" src="assets/screens/now-playing-night.webp" alt="" width="540" height="1151">
       <p id="lightbox-caption" class="lightbox-caption"></p>
     </div>
