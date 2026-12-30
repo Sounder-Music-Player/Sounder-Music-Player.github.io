@@ -42,29 +42,13 @@
       overflow: hidden;
     }
 
-    .error-glow {
-      position: absolute;
-      width: min(560px, 90vw);
-      height: min(420px, 70vw);
-      border-radius: 50%;
-      background:
-        radial-gradient(circle at 28% 36%, #7C3AED 0%, transparent 56%),
-        radial-gradient(circle at 52% 56%, #E11D48 0%, transparent 52%),
-        radial-gradient(circle at 74% 48%, var(--accent) 0%, transparent 54%);
-      filter: blur(88px);
-      opacity: var(--support-glow-opacity);
-      pointer-events: none;
-    }
-
     .error-card {
       position: relative;
       z-index: 1;
       width: min(520px, 100%);
       padding: clamp(32px, 5vw, 48px);
       border-radius: 28px;
-      background: var(--glass-surface);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
+      background: var(--surface);
       border: 1px solid var(--border-strong);
       box-shadow: var(--shadow-media);
       text-align: center;
@@ -105,11 +89,20 @@
       gap: 12px;
       width: 100%;
     }
+
+    @media (max-width: 640px) {
+      .error-card {
+        padding: 28px 20px;
+      }
+
+      .error-actions .btn {
+        width: 100%;
+      }
+    }
   </style>
 </head>
 <body>
   <main class="error-page">
-    <div class="error-glow" aria-hidden="true"></div>
     <section class="error-card">
       <a class="brand" href="/" aria-label="Sounder home">
         <svg class="brand-mark" viewBox="0 0 24 24" width="36" height="36" aria-hidden="true">
@@ -125,7 +118,7 @@
       </a>
       <p class="error-code">404</p>
       <h1 class="error-title" id="err-title">Page not found</h1>
-      <p class="error-body" id="err-body">That link does not exist on this site. Head back home or grab the latest APK on GitHub Releases.</p>
+      <p class="error-body" id="err-body">This track is not in the queue. Head back to Sounder or grab the latest APK on GitHub Releases.</p>
       <div class="error-actions">
         <a class="btn btn-primary" href="/" id="err-home">Go to Sounder</a>
         <a class="btn btn-secondary" href="https://github.com/Sounder-Music-Player/Sounder/releases" rel="noopener" id="err-releases">View Releases</a>
@@ -137,7 +130,7 @@
       if (document.documentElement.getAttribute("lang") === "es") {
         document.title = "404 - Sounder";
         document.getElementById("err-title").textContent = "Página no encontrada";
-        document.getElementById("err-body").textContent = "Ese enlace no existe en este sitio. Vuelve al inicio o descarga el último APK en GitHub Releases.";
+        document.getElementById("err-body").textContent = "Esta pista no está en la cola. Vuelve a Sounder o descarga el último APK en GitHub Releases.";
         document.getElementById("err-home").textContent = "Ir a Sounder";
         document.getElementById("err-releases").textContent = "Ver versiones";
       }
